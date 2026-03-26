@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Portfölio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#F5F2EB;font-family:'Libre Baskerville',Georgia,serif;color:#1A1A18;min-height:100vh}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:#C8C0A8}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+/* NAV */
+nav{background:#1A1A18;padding:0 20px}
+.nav-i{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:54px}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:3px;color:#D4A853}
+.nav-btn{background:transparent;color:#F5F2EB;border:1px solid #F5F2EB33;padding:7px 14px;font-size:11px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;font-family:inherit;transition:all .15s}
+.nav-btn:hover,.nav-btn.on{border-color:#D4A853;color:#D4A853}
+/* BUTTONS */
+.btn-gold{background:#D4A853;color:#1A1A18;border:none;padding:9px 20px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;font-family:inherit;transition:all .15s}
+.btn-gold:hover{background:#E0BB70}
+.btn-gold:disabled{opacity:.4;cursor:default}
+.btn-dark{background:#1A1A18;color:#F5F2EB;border:none;padding:6px 13px;font-size:11px;cursor:pointer;font-family:inherit;transition:background .15s}
+.btn-dark:hover{background:#333}
+.btn-del{background:transparent;color:#B85450;border:1px solid #B8545033;padding:6px 11px;font-size:11px;cursor:pointer;font-family:inherit}
+.btn-del:hover{background:#B8545011}
+.btn-ol{background:transparent;color:#1A1A18;border:1px solid #1A1A18;padding:5px 14px;font-size:11px;cursor:pointer;font-family:inherit;transition:all .15s}
+.btn-ol:hover,.btn-ol.on{background:#1A1A18;color:#F5F2EB}
+/* CARDS */
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.card{background:#fff;border:1px solid #DDD8CC;padding:16px 18px}
+.lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#8A846E;margin-bottom:6px}
+.val{font-size:18px;font-weight:700}
+.sub{font-size:11px;margin-top:3px;font-style:italic}
+/* ALLOC */
+.alloc{background:#fff;border:1px solid #DDD8CC;padding:14px 18px;margin-bottom:16px;font-size:11px;color:#8A846E}
+.abar{height:5px;background:#EDE9DF;margin-top:8px;display:flex;overflow:hidden;border-radius:2px}
+.afill{height:100%;transition:width .6s}
+/* HOLDING */
+.hcard{background:#fff;border:1px solid #DDD8CC;margin-bottom:8px;display:flex;align-items:center;gap:14px;padding:14px 18px;transition:border .15s}
+.hcard:hover{border-color:#D4A853}
+.htype{width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:16px;background:#F5F2EB;border:1px solid #DDD8CC;flex-shrink:0}
+.hval{text-align:right;min-width:120px}
+.hactions{display:flex;gap:6px;flex-shrink:0}
+/* PAGE HEADER */
+.ph{padding:24px 0 16px;border-bottom:2px solid #1A1A18;margin-bottom:20px;display:flex;justify-content:space-between;align-items:flex-end}
+.ptitle{font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:3px;line-height:1}
+.psub{font-size:11px;color:#8A846E;letter-spacing:1.5px;text-transform:uppercase;margin-top:4px}
+/* FILTER */
+.fbar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+/* FORM */
+.fg{margin-bottom:16px}
+.fl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#8A846E;display:block;margin-bottom:6px}
+.fi{width:100%;border:1px solid #DDD8CC;padding:10px 14px;font-family:inherit;font-size:14px;background:#fff;outline:none;transition:border .15s}
+.fi:focus{border-color:#1A1A18}
+/* SEARCH */
+.si{width:100%;border:2px solid #1A1A18;padding:12px 16px;font-family:inherit;font-size:14px;background:#fff;outline:none}
+.si:focus{border-color:#D4A853}
+.sdrop{position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid #DDD8CC;border-top:none;z-index:50;max-height:280px;overflow-y:auto}
+.sitem{padding:10px 14px;cursor:pointer;border-bottom:1px solid #EDE9DF;display:flex;justify-content:space-between;align-items:center}
+.sitem:hover{background:#F5F2EB}
+.badge{font-size:10px;padding:2px 8px;letter-spacing:1px;text-transform:uppercase;border:1px solid}
+/* PILL */
+.pill{background:#1A1A18;color:#F5F2EB;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+/* SETTINGS */
+.ks{background:#fff;border:1px solid #DDD8CC;padding:22px;margin-bottom:16px}
+.kt{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;margin-bottom:4px}
+.kd{font-size:12px;color:#8A846E;font-style:italic;margin-bottom:16px;line-height:1.6}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+/* OVERLAY */
+.overlay{position:fixed;inset:0;background:#00000088;display:flex;align-items:center;justify-content:center;z-index:100;padding:20px;backdrop-filter:blur(3px)}
+.modal{background:#F5F2EB;border:2px solid #1A1A18;padding:28px;width:100%;max-width:380px;animation:su .2s}
+/* TOAST */
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1A1A18;color:#F5F2EB;padding:11px 24px;font-size:12px;letter-spacing:1px;text-transform:uppercase;z-index:200;white-space:nowrap;display:none}
+#toast.ok{border-bottom:3px solid #7DB87D}
+#toast.err{border-bottom:3px solid #B85450}
+#toast.warn{border-bottom:3px solid #D4A853}
+#toast.info{border-bottom:3px solid #6A9ECC}
+/* WARN */
+.warn-box{margin-top:16px;padding:12px 16px;background:#FFF8EE;border:1px solid #D4A853;font-size:12px;color:#8A846E;font-style:italic}
+/* IMPORT */
+.drop-zone{border:2px dashed #DDD8CC;padding:28px;text-align:center;cursor:pointer;transition:border .15s;background:#fff;margin-bottom:16px}
+.drop-zone:hover,.drop-zone.over{border-color:#D4A853;background:#FFFDF7}
+.drop-zone p{font-size:13px;color:#8A846E;font-style:italic;margin-top:8px}
+@keyframes su{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:520px){
+  .stat-row{grid-template-columns:1fr 1fr}
+  .stat-row>:last-child{grid-column:1/-1}
+  .hcard{flex-wrap:wrap}
+  .hval{min-width:0;flex:1}
+  .ph{flex-direction:column;align-items:flex-start;gap:12px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-i">
+    <div class="logo">Portfölio</div>
+    <div style="display:flex;gap:8px">
+      <button class="nav-btn on" onclick="showView('portfolio')">Översikt</button>
+      <button class="nav-btn" onclick="showView('add')">+ Lägg till</button>
+      <button class="nav-btn" onclick="showView('import')">↑ Importera</button>
+      <button class="nav-btn" onclick="showView('settings')">⚙</button>
+    </div>
+  </div>
+</nav>
+
+<div id="toast"></div>
+
+<!-- ── PORTFOLIO VIEW ── -->
+<div id="view-portfolio" class="wrap">
+  <div class="ph">
+    <div>
+      <div class="ptitle">Dina Innehav</div>
+      <div class="psub" id="portfolio-sub"></div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <button class="btn-dark" onclick="loadHelsinki()" style="font-size:11px">🇫🇮 HEL Top 20</button>
+      <button class="btn-gold" onclick="refreshPrices()" id="refresh-btn">↻ Uppdatera priser</button>
+    </div>
+  </div>
+  <div class="stat-row">
+    <div class="card"><div class="lbl">Totalt värde</div><div class="val" id="stat-cur">—</div></div>
+    <div class="card"><div class="lbl">Investerat</div><div class="val" id="stat-buy">—</div></div>
+    <div class="card"><div class="lbl">Vinst / Förlust</div><div class="val" id="stat-pnl">—</div><div class="sub" id="stat-pct">—</div></div>
+  </div>
+  <div class="alloc" id="alloc-bar-wrap">
+    <div style="display:flex;justify-content:space-between">
+      <span id="alloc-stock-lbl">📈 Aktier 50%</span>
+      <span id="alloc-crypto-lbl">₿ Krypto 50%</span>
+    </div>
+    <div class="abar">
+      <div class="afill" id="alloc-stock-fill" style="width:50%;background:#1A1A18"></div>
+      <div class="afill" id="alloc-crypto-fill" style="width:50%;background:#D4A853"></div>
+    </div>
+  </div>
+  <div class="fbar" id="filter-bar"></div>
+  <div id="holdings-list"></div>
+</div>
+
+<!-- ── ADD VIEW ── -->
+<div id="view-add" class="wrap" style="display:none">
+  <div class="ph">
+    <div>
+      <div class="ptitle" id="add-title">Nytt innehav</div>
+      <div class="psub">Sök bland världens börser och krypto</div>
+    </div>
+  </div>
+  <div id="search-section">
+    <div style="position:relative">
+      <input class="si" id="search-input" placeholder="Sök aktie eller krypto (t.ex. Tesla, BTC, ASML…)" oninput="onSearchInput()" autocomplete="off"/>
+      <div id="search-drop" class="sdrop" style="display:none"></div>
+    </div>
+    <div id="no-key-warn" class="warn-box" style="display:none">
+      ⚠ Ingen Alpha Vantage-nyckel — aktiesökning kräver en nyckel. Krypto fungerar utan. Gå till ⚙ Inställningar.
+    </div>
+  </div>
+  <div id="selected-section" style="display:none">
+    <div class="pill" id="selected-pill"></div>
+    <div class="fg">
+      <label class="fl">Antal</label>
+      <input class="fi" id="inp-shares" type="number" placeholder="t.ex. 10" min="0"/>
+    </div>
+    <div class="fg">
+      <label class="fl" id="lbl-buy">Köpkurs</label>
+      <input class="fi" id="inp-buy" type="number" placeholder="t.ex. 150.00" min="0"/>
+    </div>
+    <div class="fg">
+      <label class="fl" id="lbl-cur">Aktuellt pris — lämna tomt för auto-hämtning</label>
+      <input class="fi" id="inp-cur" type="number" placeholder="Hämtas automatiskt om API-nyckel finns" min="0"/>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:8px">
+      <button class="btn-gold" onclick="handleAdd()" id="add-btn">Lägg till</button>
+      <button class="btn-ol" onclick="clearSelected()">Avbryt</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── IMPORT VIEW ── -->
+<div id="view-import" class="wrap" style="display:none">
+  <div class="ph">
+    <div>
+      <div class="ptitle">Importera CSV</div>
+      <div class="psub">Från Northcrypto eller liknande</div>
+    </div>
+  </div>
+  <div class="ks">
+    <div class="kt">Northcrypto — Exportera</div>
+    <div class="kd">
+      1. Logga in på northcrypto.com<br/>
+      2. Klicka på kontoikonen (uppe till höger) → <strong>Account details</strong><br/>
+      3. Välj <strong>Export account statement</strong><br/>
+      4. Välj datumintervall → <strong>CSV</strong> → <strong>Download file</strong>
+    </div>
+  </div>
+  <div class="drop-zone" id="drop-zone" onclick="document.getElementById('csv-file').click()"
+       ondragover="event.preventDefault();this.classList.add('over')"
+       ondragleave="this.classList.remove('over')"
+       ondrop="onDrop(event)">
+    <div style="font-size:28px">📂</div>
+    <strong style="font-size:14px">Klicka eller dra din CSV-fil hit</strong>
+    <p>Stöder Northcrypto-format. Köp summeras per valuta automatiskt.</p>
+    <input type="file" id="csv-file" accept=".csv" style="display:none" onchange="onFileSelect(event)"/>
+  </div>
+  <div id="import-preview" style="display:none">
+    <div style="font-weight:700;margin-bottom:12px;font-size:14px">Förhandsvisning — hittade transaktioner:</div>
+    <div id="import-table"></div>
+    <div style="margin-top:16px;display:flex;gap:10px">
+      <button class="btn-gold" onclick="confirmImport()">Importera alla</button>
+      <button class="btn-ol" onclick="cancelImport()">Avbryt</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── SETTINGS VIEW ── -->
+<div id="view-settings" class="wrap" style="display:none">
+  <div class="ph">
+    <div><div class="ptitle">Inställningar</div><div class="psub">API-nycklar</div></div>
+  </div>
+  <div class="ks">
+    <div class="kt">Alpha Vantage — Aktier</div>
+    <div class="kd">
+      Realtidspriser för aktier på NYSE, NASDAQ, LSE, Euronext och 50+ börser.<br/>
+      Gratis nyckel: <a href="https://www.alphavantage.co/support/#api-key" target="_blank" style="color:#D4A853">alphavantage.co</a>
+    </div>
+    <label class="fl"><span class="dot" id="dot-av"></span><span id="lbl-av">Ingen nyckel</span></label>
+    <input class="fi" type="password" id="inp-av" placeholder="Klistra in din Alpha Vantage-nyckel"/>
+  </div>
+  <div class="ks">
+    <div class="kt">CoinGecko — Krypto</div>
+    <div class="kd">
+      Realtidspriser för 10 000+ kryptovalutor. Fungerar delvis utan nyckel.<br/>
+      Gratis Demo-nyckel: <a href="https://www.coingecko.com/en/api" target="_blank" style="color:#D4A853">coingecko.com/api</a>
+    </div>
+    <label class="fl"><span class="dot" id="dot-cg"></span><span id="lbl-cg">Fungerar utan nyckel (begränsat)</span></label>
+    <input class="fi" type="password" id="inp-cg" placeholder="Valfri CoinGecko Demo API-nyckel"/>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center">
+    <button class="btn-gold" onclick="saveKeys()">Spara nycklar</button>
+    <button class="btn-del" style="padding:8px 16px" onclick="clearKeys()">Rensa nycklar</button>
+  </div>
+  <div style="margin-top:20px;padding:14px 16px;background:#fff;border:1px solid #DDD8CC;font-size:12px;color:#8A846E;font-style:italic;line-height:1.7">
+    🔒 Dina API-nycklar och all data sparas enbart lokalt i din webbläsare — ingenting skickas vidare.
+  </div>
+</div>
+
+<!-- CONFIRM DELETE MODAL -->
+<div class="overlay" id="confirm-modal" style="display:none" onclick="closeConfirm()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;margin-bottom:10px">Ta bort?</div>
+    <div style="font-size:13px;color:#8A846E;font-style:italic;margin-bottom:22px">Detta går inte att ångra.</div>
+    <div style="display:flex;gap:10px">
+      <button class="btn-gold" onclick="doDelete()">Ta bort</button>
+      <button class="btn-ol" onclick="closeConfirm()">Avbryt</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── State ─────────────────────────────────────────────────────────────────────
+const SK = 'pf_h3', KK = 'pf_k3';
+const DEMO = [
+  {id:1,  name:"Nordea Bank Abp",      ticker:"NDA.FI", type:"stock",exchange:"Nasdaq Helsinki",shares:1,buyPrice:16.06, currentPrice:16.06, currency:"EUR",fxRate:1,cgId:null},
+  {id:2,  name:"Nokia Oyj",            ticker:"NOKIA",  type:"stock",exchange:"Nasdaq Helsinki",shares:1,buyPrice:6.83,  currentPrice:6.83,  currency:"EUR",fxRate:1,cgId:null},
+  {id:3,  name:"Ericsson",             ticker:"ERIBR",  type:"stock",exchange:"Nasdaq Helsinki",shares:1,buyPrice:9.95,  currentPrice:9.95,  currency:"EUR",fxRate:1,cgId:null},
+  {id:4,  name:"KONE Oyj",             ticker:"KNEBV",  type:"stock",exchange:"Nasdaq Helsinki",shares:1,buyPrice:56.74, currentPrice:56.74, currency:"EUR",fxRate:1,cgId:null},
+  {id:5,  name:"Sampo Oyj",            ticker:"SAMPO",  type:"stock",exchange:"Nasdaq Helsinki",shares:1,buyPrice:9.25,  currentPrice:9.25,  currency:"EUR",fxRate:1,cgId:null},
+  {id:6,  name:"Wärtsilä Oyj",         ticker:"WRT1V",  type:"stock",exchange:"Nasdaq Helsinki",shares:1,buyPrice:33.75, currentPrice:33.75, currency:"EUR",fxRate:1,cgId:null},
+  {id:7,  name:"Neste Oyj",            ticker:"NESTE",  type:"stock",exchange:"Nasdaq Helsinki",shares:1,buyPrice:24.45, currentPrice:24.45, currency:"EUR",fxRate:1,cgId:null},
+  {id:8,  name:"Fortum Oyj",           ticker:"FORTUM", type:"stock",exchange:"Nasdaq Helsinki",shares:1,buyPrice:20.34, currentPrice:20.34, currency:"EUR",fxRate:1,cgId:null},
+  {id:9,  name:"Telia Company",        ticker:"TELIA1", type:"stock",exchange:"Nasdaq Helsinki",shares:1,buyPrice:4.41,  currentPrice:4.41,  currency:"EUR",fxRate:1,cgId:null},
+  {id:10, name:"UPM-Kymmene Oyj",      ticker:"UPM",    type:"stock",exchange:"Nasdaq Helsinki",shares:1,buyPrice:26.14, currentPrice:26.14, currency:"EUR",fxRate:1,cgId:null},
+  {id:11, name:"Metso Oyj",            ticker:"METSO",  type:"stock",exchange:"Nasdaq Helsinki",shares:1,buyPrice:16.12, currentPrice:16.12, currency:"EUR",fxRate:1,cgId:null},
+  {id:12, name:"Orion Oyj",            ticker:"ORNAV",  type:"stock",exchange:"Nasdaq Helsinki",shares:1,buyPrice:70.20, currentPrice:70.20, currency:"EUR",fxRate:1,cgId:null},
+  {id:13, name:"Stora Enso Oyj",       ticker:"STEAV",  type:"stock",exchange:"Nasdaq Helsinki",shares:1,buyPrice:10.70, currentPrice:10.70, currency:"EUR",fxRate:1,cgId:null},
+  {id:14, name:"Kesko Oyj",            ticker:"KESKOB", type:"stock",exchange:"Nasdaq Helsinki",shares:1,buyPrice:19.96, currentPrice:19.96, currency:"EUR",fxRate:1,cgId:null},
+  {id:15, name:"Konecranes Plc",       ticker:"KCR",    type:"stock",exchange:"Nasdaq Helsinki",shares:1,buyPrice:92.20, currentPrice:92.20, currency:"EUR",fxRate:1,cgId:null},
+  {id:16, name:"Elisa Oyj",            ticker:"ELISA",  type:"stock",exchange:"Nasdaq Helsinki",shares:1,buyPrice:43.60, currentPrice:43.60, currency:"EUR",fxRate:1,cgId:null},
+  {id:17, name:"SSAB AB",              ticker:"SSABAH", type:"stock",exchange:"Nasdaq Helsinki",shares:1,buyPrice:7.05,  currentPrice:7.05,  currency:"EUR",fxRate:1,cgId:null},
+  {id:18, name:"Valmet Oyj",           ticker:"VALMT",  type:"stock",exchange:"Nasdaq Helsinki",shares:1,buyPrice:27.17, currentPrice:27.17, currency:"EUR",fxRate:1,cgId:null},
+  {id:19, name:"Mandatum Oyj",         ticker:"MANTA",  type:"stock",exchange:"Nasdaq Helsinki",shares:1,buyPrice:6.79,  currentPrice:6.79,  currency:"EUR",fxRate:1,cgId:null},
+  {id:20, name:"Huhtamäki Oyj",        ticker:"HUH1V",  type:"stock",exchange:"Nasdaq Helsinki",shares:1,buyPrice:30.00, currentPrice:30.00, currency:"EUR",fxRate:1,cgId:null},
+];
+let holdings = loadJ(SK, DEMO);
+let apiKeys  = loadJ(KK, {av:"BOY3QJ6D7ZK1TUGI", cg:""});
+let currentView = "portfolio";
+let filterType  = "all";
+let editId      = null;
+let selected    = null;
+let pendingDel  = null;
+let searchTimer = null;
+let pendingImport = [];
+
+function loadJ(k,fb){try{const s=localStorage.getItem(k);return s?JSON.parse(s):fb}catch{return fb}}
+function saveJ(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+
+// ── Formatting ────────────────────────────────────────────────────────────────
+const fEUR = v => new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:2}).format(v);
+const fPCT = v => (v>=0?'+':'')+v.toFixed(2)+'%';
+
+// ── API ───────────────────────────────────────────────────────────────────────
+async function fetchFX(from){
+  if(from==='EUR')return 1;
+  try{const r=await fetch(`https://api.exchangerate-api.com/v4/latest/${from}`);const d=await r.json();return d.rates?.EUR??null}catch{return null}
+}
+async function searchStocks(q){
+  if(!apiKeys.av)return[];
+  try{const r=await fetch(`https://www.alphavantage.co/query?function=SYMBOL_SEARCH&keywords=${encodeURIComponent(q)}&apikey=${apiKeys.av}`);const d=await r.json();
+  return(d.bestMatches||[]).slice(0,8).map(m=>({ticker:m['1. symbol'],name:m['2. name'],type:'stock',exchange:m['4. region']+' / '+m['3. type'],currency:m['8. currency']||'USD'}))}catch{return[]}}
+async function fetchStockPrice(ticker){
+  if(!apiKeys.av)return null;
+  try{const r=await fetch(`https://www.alphavantage.co/query?function=GLOBAL_QUOTE&symbol=${ticker}&apikey=${apiKeys.av}`);const d=await r.json();const p=parseFloat(d['Global Quote']?.['05. price']);return isNaN(p)?null:p}catch{return null}}
+async function searchCrypto(q){
+  try{const h=apiKeys.cg?{'x-cg-demo-api-key':apiKeys.cg}:{};const r=await fetch(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(q)}`,{headers:h});const d=await r.json();
+  return(d.coins||[]).slice(0,8).map(c=>({ticker:c.symbol.toUpperCase(),name:c.name,type:'crypto',exchange:'Crypto',currency:'USD',cgId:c.id}))}catch{return[]}}
+async function fetchCryptoPrice(cgId){
+  try{const h=apiKeys.cg?{'x-cg-demo-api-key':apiKeys.cg}:{};const r=await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${cgId}&vs_currencies=usd`,{headers:h});const d=await r.json();return d[cgId]?.usd??null}catch{return null}}
+
+// ── Portfolio math ────────────────────────────────────────────────────────────
+const toEUR  = h => h.fxRate||1;
+const curEUR = h => h.shares*h.currentPrice*toEUR(h);
+const buyEUR = h => h.shares*h.buyPrice*toEUR(h);
+const pnlEUR = h => curEUR(h)-buyEUR(h);
+const pnlPCT = h => buyEUR(h)>0?(pnlEUR(h)/buyEUR(h))*100:0;
+
+// ── Toast ─────────────────────────────────────────────────────────────────────
+let toastTimer;
+function notify(msg,type='ok'){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className=type; t.style.display='block';
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.style.display='none',3000);
+}
+
+// ── Views ─────────────────────────────────────────────────────────────────────
+function showView(v){
+  currentView=v;
+  ['portfolio','add','import','settings'].forEach(n=>{
+    document.getElementById('view-'+n).style.display=n===v?'block':'none';
+  });
+  document.querySelectorAll('.nav-btn').forEach((b,i)=>{
+    const views=['portfolio','add','import','settings'];
+    b.classList.toggle('on',views[i]===v);
+  });
+  if(v==='portfolio') renderPortfolio();
+  if(v==='add'){editId=null;selected=null;clearSelected();renderAddView();}
+  if(v==='settings') renderSettings();
+}
+
+// ── Render Portfolio ──────────────────────────────────────────────────────────
+function renderPortfolio(){
+  const totalCur = holdings.reduce((s,h)=>s+curEUR(h),0);
+  const totalBuy = holdings.reduce((s,h)=>s+buyEUR(h),0);
+  const totalPnL = totalCur-totalBuy;
+  const totalPct = totalBuy>0?(totalPnL/totalBuy)*100:0;
+  const stockV   = holdings.filter(h=>h.type==='stock').reduce((s,h)=>s+curEUR(h),0);
+  const cryptoV  = holdings.filter(h=>h.type==='crypto').reduce((s,h)=>s+curEUR(h),0);
+  const sp = totalCur>0?((stockV/totalCur)*100):50;
+  const cp = totalCur>0?((cryptoV/totalCur)*100):50;
+
+  document.getElementById('portfolio-sub').textContent = holdings.length+' positioner · '+new Date().toLocaleDateString('sv-SE');
+  document.getElementById('stat-cur').textContent = fEUR(totalCur);
+  document.getElementById('stat-buy').textContent = fEUR(totalBuy);
+  const pnlEl = document.getElementById('stat-pnl');
+  pnlEl.textContent = fEUR(totalPnL);
+  pnlEl.style.color = totalPnL>=0?'#4A8A4A':'#B85450';
+  const pctEl = document.getElementById('stat-pct');
+  pctEl.textContent = fPCT(totalPct);
+  pctEl.style.color = totalPnL>=0?'#4A8A4A':'#B85450';
+
+  document.getElementById('alloc-stock-lbl').textContent  = '📈 Aktier '+sp.toFixed(0)+'%';
+  document.getElementById('alloc-crypto-lbl').textContent = '₿ Krypto '+cp.toFixed(0)+'%';
+  document.getElementById('alloc-stock-fill').style.width  = sp+'%';
+  document.getElementById('alloc-crypto-fill').style.width = cp+'%';
+
+  // Filter bar
+  const fb = document.getElementById('filter-bar');
+  fb.innerHTML = ['all','stock','crypto'].map(f=>`
+    <button class="btn-ol ${filterType===f?'on':''}" onclick="setFilter('${f}')">
+      ${f==='all'?'Alla':f==='stock'?'Aktier':'Krypto'}
+    </button>`).join('');
+
+  // Holdings
+  const filtered = holdings.filter(h=>filterType==='all'||h.type===filterType);
+  const list = document.getElementById('holdings-list');
+  if(!filtered.length){
+    list.innerHTML='<div style="text-align:center;padding:60px 0;color:#8A846E;font-style:italic">Inga innehav. Klicka på "+ Lägg till" för att börja.</div>';
+    return;
+  }
+  list.innerHTML = filtered.map(h=>{
+    const pos = pnlEUR(h)>=0;
+    const pc  = pos?'#4A8A4A':'#B85450';
+    return `<div class="hcard">
+      <div class="htype">${h.type==='crypto'?'₿':'📈'}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-weight:700;font-size:14px">${h.name}</div>
+        <div style="font-size:11px;color:#8A846E;margin-top:2px;font-style:italic">
+          ${h.ticker} · ${h.exchange} · ${h.shares} st · @ ${h.buyPrice.toFixed(2)} ${h.currency}
+        </div>
+      </div>
+      <div class="hval">
+        <div style="font-size:14px;font-weight:700">${fEUR(curEUR(h))}</div>
+        <div style="font-size:12px;margin-top:2px;font-style:italic;color:${pc}">
+          ${pos?'+':''}${fEUR(pnlEUR(h))} (${fPCT(pnlPCT(h))})
+        </div>
+      </div>
+      <div class="hactions">
+        <button class="btn-dark" onclick="startEdit(${h.id})">Redigera</button>
+        <button class="btn-del" onclick="askDelete(${h.id})">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function loadHelsinki(){
+  const hel = [
+    {id:Date.now()+1, name:'Nordea Bank Abp',  ticker:'NDA.FI', type:'stock',exchange:'Nasdaq Helsinki',shares:1,buyPrice:16.06, currentPrice:16.06, currency:'EUR',fxRate:1,cgId:null},
+    {id:Date.now()+2, name:'Nokia Oyj',         ticker:'NOKIA',  type:'stock',exchange:'Nasdaq Helsinki',shares:1,buyPrice:6.83,  currentPrice:6.83,  currency:'EUR',fxRate:1,cgId:null},
+    {id:Date.now()+3, name:'Ericsson',           ticker:'ERIBR',  type:'stock',exchange:'Nasdaq Helsinki',shares:1,buyPrice:9.95,  currentPrice:9.95,  currency:'EUR',fxRate:1,cgId:null},
+    {id:Date.now()+4, name:'KONE Oyj',           ticker:'KNEBV',  type:'stock',exchange:'Nasdaq Helsinki',shares:1,buyPrice:56.74, currentPrice:56.74, currency:'EUR',fxRate:1,cgId:null},
+    {id:Date.now()+5, name:'Sampo Oyj',          ticker:'SAMPO',  type:'stock',exchange:'Nasdaq Helsinki',shares:1,buyPrice:9.25,  currentPrice:9.25,  currency:'EUR',fxRate:1,cgId:null},
+    {id:Date.now()+6, name:'Wärtsilä Oyj',       ticker:'WRT1V',  type:'stock',exchange:'Nasdaq Helsinki',shares:1,buyPrice:33.75, currentPrice:33.75, currency:'EUR',fxRate:1,cgId:null},
+    {id:Date.now()+7, name:'Neste Oyj',          ticker:'NESTE',  type:'stock',exchange:'Nasdaq Helsinki',shares:1,buyPrice:24.45, currentPrice:24.45, currency:'EUR',fxRate:1,cgId:null},
+    {id:Date.now()+8, name:'Fortum Oyj',         ticker:'FORTUM', type:'stock',exchange:'Nasdaq Helsinki',shares:1,buyPrice:20.34, currentPrice:20.34, currency:'EUR',fxRate:1,cgId:null},
+    {id:Date.now()+9, name:'Telia Company',      ticker:'TELIA1', type:'stock',exchange:'Nasdaq Helsinki',shares:1,buyPrice:4.41,  currentPrice:4.41,  currency:'EUR',fxRate:1,cgId:null},
+    {id:Date.now()+10,name:'UPM-Kymmene Oyj',    ticker:'UPM',    type:'stock',exchange:'Nasdaq Helsinki',shares:1,buyPrice:26.14, currentPrice:26.14, currency:'EUR',fxRate:1,cgId:null},
+    {id:Date.now()+11,name:'Metso Oyj',           ticker:'METSO',  type:'stock',exchange:'Nasdaq Helsinki',shares:1,buyPrice:16.12, currentPrice:16.12, currency:'EUR',fxRate:1,cgId:null},
+    {id:Date.now()+12,name:'Orion Oyj',           ticker:'ORNAV',  type:'stock',exchange:'Nasdaq Helsinki',shares:1,buyPrice:70.20, currentPrice:70.20, currency:'EUR',fxRate:1,cgId:null},
+    {id:Date.now()+13,name:'Stora Enso Oyj',      ticker:'STEAV',  type:'stock',exchange:'Nasdaq Helsinki',shares:1,buyPrice:10.70, currentPrice:10.70, currency:'EUR',fxRate:1,cgId:null},
+    {id:Date.now()+14,name:'Kesko Oyj',           ticker:'KESKOB', type:'stock',exchange:'Nasdaq Helsinki',shares:1,buyPrice:19.96, currentPrice:19.96, currency:'EUR',fxRate:1,cgId:null},
+    {id:Date.now()+15,name:'Konecranes Plc',      ticker:'KCR',    type:'stock',exchange:'Nasdaq Helsinki',shares:1,buyPrice:92.20, currentPrice:92.20, currency:'EUR',fxRate:1,cgId:null},
+    {id:Date.now()+16,name:'Elisa Oyj',           ticker:'ELISA',  type:'stock',exchange:'Nasdaq Helsinki',shares:1,buyPrice:43.60, currentPrice:43.60, currency:'EUR',fxRate:1,cgId:null},
+    {id:Date.now()+17,name:'SSAB AB',             ticker:'SSABAH', type:'stock',exchange:'Nasdaq Helsinki',shares:1,buyPrice:7.05,  currentPrice:7.05,  currency:'EUR',fxRate:1,cgId:null},
+    {id:Date.now()+18,name:'Valmet Oyj',          ticker:'VALMT',  type:'stock',exchange:'Nasdaq Helsinki',shares:1,buyPrice:27.17, currentPrice:27.17, currency:'EUR',fxRate:1,cgId:null},
+    {id:Date.now()+19,name:'Mandatum Oyj',        ticker:'MANTA',  type:'stock',exchange:'Nasdaq Helsinki',shares:1,buyPrice:6.79,  currentPrice:6.79,  currency:'EUR',fxRate:1,cgId:null},
+    {id:Date.now()+20,name:'Huhtamäki Oyj',       ticker:'HUH1V',  type:'stock',exchange:'Nasdaq Helsinki',shares:1,buyPrice:30.00, currentPrice:30.00, currency:'EUR',fxRate:1,cgId:null},
+  ];
+  // Add only ones not already in holdings
+  let added=0;
+  hel.forEach(h=>{
+    if(!holdings.find(x=>x.ticker===h.ticker)){holdings.push(h);added++;}
+  });
+  saveJ(SK,holdings);
+  notify(added>0?added+' finska bolag tillagda ✓':'Alla HEL-bolag finns redan');
+  renderPortfolio();
+}
+
+function setFilter(f){ filterType=f; renderPortfolio(); }
+
+// ── Refresh prices ────────────────────────────────────────────────────────────
+async function refreshPrices(){
+  const btn = document.getElementById('refresh-btn');
+  btn.disabled=true; btn.textContent='…';
+  notify('Uppdaterar priser…','info');
+  const updated = await Promise.all(holdings.map(async h=>{
+    let price=null;
+    if(h.type==='crypto'&&h.cgId) price=await fetchCryptoPrice(h.cgId);
+    else if(h.type==='stock') price=await fetchStockPrice(h.ticker);
+    const fx = h.currency!=='EUR'?((await fetchFX(h.currency))??h.fxRate):1;
+    return{...h,currentPrice:price??h.currentPrice,fxRate:fx};
+  }));
+  holdings=updated; saveJ(SK,holdings);
+  btn.disabled=false; btn.textContent='↻ Uppdatera priser';
+  notify('Priser uppdaterade ✓');
+  renderPortfolio();
+}
+
+// ── Add / Edit ────────────────────────────────────────────────────────────────
+function renderAddView(){
+  document.getElementById('add-title').textContent = editId?'Redigera':'Nytt innehav';
+  document.getElementById('no-key-warn').style.display = (!apiKeys.av&&!apiKeys.cg)?'block':'none';
+  document.getElementById('search-input').value='';
+  document.getElementById('search-drop').style.display='none';
+}
+
+let searchResults=[];
+function onSearchInput(){
+  clearTimeout(searchTimer);
+  const q=document.getElementById('search-input').value.trim();
+  if(!q){document.getElementById('search-drop').style.display='none';return;}
+  searchTimer=setTimeout(()=>doSearch(q),500);
+}
+async function doSearch(q){
+  const drop=document.getElementById('search-drop');
+  drop.innerHTML='<div style="padding:10px 14px;font-size:12px;color:#8A846E;font-style:italic">Söker…</div>';
+  drop.style.display='block';
+  const [stocks,crypto]=await Promise.all([searchStocks(q),searchCrypto(q)]);
+  searchResults=[...stocks,...crypto];
+  if(!searchResults.length){
+    drop.innerHTML='<div style="padding:10px 14px;font-size:12px;color:#8A846E;font-style:italic">Inga resultat</div>';
+    return;
+  }
+  drop.innerHTML=searchResults.map((r,i)=>`
+    <div class="sitem" onclick="selectResult(${i})">
+      <div>
+        <div style="font-weight:700;font-size:13px">${r.name}</div>
+        <div style="font-size:11px;color:#8A846E;margin-top:2px">${r.ticker} · ${r.exchange}</div>
+      </div>
+      <span class="badge" style="color:${r.type==='crypto'?'#D4A853':'#1A1A18'};border-color:${r.type==='crypto'?'#D4A853':'#1A1A18'}">
+        ${r.type==='crypto'?'Krypto':'Aktie'}
+      </span>
+    </div>`).join('');
+}
+
+function selectResult(i){
+  selected=searchResults[i];
+  document.getElementById('search-section').style.display='none';
+  document.getElementById('selected-section').style.display='block';
+  document.getElementById('selected-pill').innerHTML=`
+    <div>
+      <div style="font-weight:700">${selected.name} (${selected.ticker})</div>
+      <div style="font-size:11px;color:#AAA;margin-top:2px">${selected.exchange} · ${selected.currency}</div>
+    </div>
+    <button style="background:transparent;border:none;color:#F5F2EB;cursor:pointer;font-size:20px" onclick="clearSelected()">×</button>`;
+  document.getElementById('lbl-buy').textContent=`Köpkurs (${selected.currency})`;
+  document.getElementById('lbl-cur').textContent=`Aktuellt pris (${selected.currency}) — lämna tomt för auto-hämtning`;
+  document.getElementById('add-btn').textContent=editId?'Spara ändringar':'Lägg till i portfölj';
+}
+
+function clearSelected(){
+  selected=null;
+  document.getElementById('search-section').style.display='block';
+  document.getElementById('selected-section').style.display='none';
+  document.getElementById('inp-shares').value='';
+  document.getElementById('inp-buy').value='';
+  document.getElementById('inp-cur').value='';
+}
+
+function startEdit(id){
+  const h=holdings.find(x=>x.id===id);
+  if(!h)return;
+  editId=id;
+  selected={name:h.name,ticker:h.ticker,type:h.type,exchange:h.exchange,currency:h.currency,cgId:h.cgId};
+  showView('add');
+  document.getElementById('inp-shares').value=h.shares;
+  document.getElementById('inp-buy').value=h.buyPrice;
+  document.getElementById('inp-cur').value=h.currentPrice;
+  selectResult(-1); // use already-set selected
+  document.getElementById('selected-pill').innerHTML=`
+    <div>
+      <div style="font-weight:700">${selected.name} (${selected.ticker})</div>
+      <div style="font-size:11px;color:#AAA;margin-top:2px">${selected.exchange} · ${selected.currency}</div>
+    </div>
+    <button style="background:transparent;border:none;color:#F5F2EB;cursor:pointer;font-size:20px" onclick="clearSelected()">×</button>`;
+  document.getElementById('lbl-buy').textContent=`Köpkurs (${selected.currency})`;
+  document.getElementById('lbl-cur').textContent=`Aktuellt pris (${selected.currency}) — lämna tomt för auto-hämtning`;
+  document.getElementById('search-section').style.display='none';
+  document.getElementById('selected-section').style.display='block';
+  document.getElementById('add-btn').textContent='Spara ändringar';
+}
+
+async function handleAdd(){
+  if(!selected){notify('Välj ett värdepapper först','err');return;}
+  const sh=parseFloat(document.getElementById('inp-shares').value);
+  const bp=parseFloat(document.getElementById('inp-buy').value);
+  if(isNaN(sh)||sh<=0||isNaN(bp)||bp<=0){notify('Ogiltiga värden','err');return;}
+  let curPrice=parseFloat(document.getElementById('inp-cur').value)||null;
+  if(!curPrice){
+    notify('Hämtar pris…','info');
+    if(selected.type==='crypto'&&selected.cgId) curPrice=await fetchCryptoPrice(selected.cgId);
+    else if(selected.type==='stock') curPrice=await fetchStockPrice(selected.ticker);
+  }
+  const fx = selected.currency&&selected.currency!=='EUR'?((await fetchFX(selected.currency))??0.92):1;
+  const entry={
+    id:editId??Date.now(),
+    name:selected.name,ticker:selected.ticker,type:selected.type,
+    exchange:selected.exchange||'—',shares:sh,buyPrice:bp,
+    currentPrice:curPrice??bp,currency:selected.currency||'EUR',
+    fxRate:fx,cgId:selected.cgId||null,
+  };
+  if(editId) holdings=holdings.map(x=>x.id===editId?entry:x);
+  else holdings=[...holdings,entry];
+  saveJ(SK,holdings);
+  notify(editId?'Uppdaterat ✓':'Tillagt ✓');
+  editId=null; selected=null;
+  showView('portfolio');
+}
+
+// ── Delete ────────────────────────────────────────────────────────────────────
+function askDelete(id){ pendingDel=id; document.getElementById('confirm-modal').style.display='flex'; }
+function closeConfirm(){ document.getElementById('confirm-modal').style.display='none'; pendingDel=null; }
+function doDelete(){ if(!pendingDel)return; holdings=holdings.filter(x=>x.id!==pendingDel); saveJ(SK,holdings); closeConfirm(); notify('Borttaget','warn'); renderPortfolio(); }
+
+// ── CSV Import ────────────────────────────────────────────────────────────────
+function onDrop(e){
+  e.preventDefault();
+  document.getElementById('drop-zone').classList.remove('over');
+  const file=e.dataTransfer.files[0];
+  if(file)parseCSV(file);
+}
+function onFileSelect(e){ const file=e.target.files[0]; if(file)parseCSV(file); }
+
+function parseCSV(file){
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const text=e.target.result;
+    const lines=text.trim().split('\n');
+    if(lines.length<2){notify('CSV-filen verkar tom','err');return;}
+    const sep=lines[0].includes(';')?';':',';
+    const headers=lines[0].split(sep).map(h=>h.trim().replace(/"/g,'').toLowerCase());
+    const rows=lines.slice(1).filter(l=>l.trim());
+    const parsed=rows.map(row=>{
+      const cols=row.split(sep).map(c=>c.trim().replace(/"/g,''));
+      const obj={};
+      headers.forEach((h,i)=>obj[h]=cols[i]||'');
+      return obj;
+    });
+    // Try to detect buys — look for common column patterns
+    const buys=parsed.filter(r=>{
+      const type=(r['type']||r['transaction type']||r['tyyppi']||r['transaction']||'').toLowerCase();
+      return type.includes('buy')||type.includes('osto')||type.includes('purchase')||type===''||type.includes('trade');
+    });
+    if(!buys.length){notify('Hittade inga köptransaktioner i filen','warn');return;}
+    // Aggregate by currency/ticker
+    const agg={};
+    buys.forEach(r=>{
+      const ticker=(r['currency']||r['coin']||r['asset']||r['crypto']||r['symbol']||'').toUpperCase();
+      const amount=parseFloat(r['amount']||r['quantity']||r['qty']||r['crypto amount']||0);
+      const price=parseFloat(r['price']||r['rate']||r['unit price']||0);
+      if(!ticker||isNaN(amount)||amount<=0)return;
+      if(!agg[ticker])agg[ticker]={ticker,totalAmt:0,totalCost:0,count:0};
+      agg[ticker].totalAmt+=amount;
+      if(price>0)agg[ticker].totalCost+=amount*price;
+      agg[ticker].count++;
+    });
+    pendingImport=Object.values(agg).filter(x=>x.totalAmt>0);
+    if(!pendingImport.length){notify('Kunde inte tolka transaktionerna','err');return;}
+    const table=document.getElementById('import-table');
+    table.innerHTML=`<table style="width:100%;border-collapse:collapse;font-size:13px">
+      <thead><tr style="border-bottom:2px solid #1A1A18;text-align:left">
+        <th style="padding:8px 10px" class="lbl">Ticker</th>
+        <th style="padding:8px 10px" class="lbl">Antal</th>
+        <th style="padding:8px 10px" class="lbl">Snittpris</th>
+        <th style="padding:8px 10px" class="lbl">Transaktioner</th>
+      </tr></thead>
+      <tbody>${pendingImport.map(x=>`<tr style="border-bottom:1px solid #EDE9DF">
+        <td style="padding:8px 10px;font-weight:700">${x.ticker}</td>
+        <td style="padding:8px 10px">${x.totalAmt.toFixed(6)}</td>
+        <td style="padding:8px 10px">${x.totalCost>0?(x.totalCost/x.totalAmt).toFixed(4):'-'}</td>
+        <td style="padding:8px 10px;color:#8A846E">${x.count} st</td>
+      </tr>`).join('')}</tbody>
+    </table>`;
+    document.getElementById('import-preview').style.display='block';
+  };
+  reader.readAsText(file,'UTF-8');
+}
+
+async function confirmImport(){
+  notify('Importerar…','info');
+  for(const x of pendingImport){
+    const avgPrice=x.totalCost>0?x.totalCost/x.totalAmt:0;
+    // Try to match as crypto
+    const cryptoRes=await searchCrypto(x.ticker);
+    const match=cryptoRes.find(c=>c.ticker===x.ticker);
+    let curPrice=null,fx=0.92;
+    if(match){
+      curPrice=await fetchCryptoPrice(match.cgId);
+      fx=(await fetchFX('USD'))??0.92;
+    }
+    const entry={
+      id:Date.now()+Math.random(),
+      name:match?match.name:x.ticker,
+      ticker:x.ticker,
+      type:match?'crypto':'crypto',
+      exchange:'Northcrypto',
+      shares:x.totalAmt,
+      buyPrice:avgPrice||curPrice||1,
+      currentPrice:curPrice||avgPrice||1,
+      currency:'USD',
+      fxRate:fx,
+      cgId:match?match.cgId:null,
+    };
+    // Check if already exists, update instead
+    const existing=holdings.findIndex(h=>h.ticker===x.ticker&&h.exchange==='Northcrypto');
+    if(existing>=0) holdings[existing]=entry;
+    else holdings=[...holdings,entry];
+  }
+  saveJ(SK,holdings);
+  notify(`${pendingImport.length} innehav importerade ✓`);
+  pendingImport=[];
+  document.getElementById('import-preview').style.display='none';
+  document.getElementById('csv-file').value='';
+  showView('portfolio');
+}
+
+function cancelImport(){
+  pendingImport=[];
+  document.getElementById('import-preview').style.display='none';
+  document.getElementById('csv-file').value='';
+}
+
+// ── Settings ──────────────────────────────────────────────────────────────────
+function renderSettings(){
+  document.getElementById('inp-av').value=apiKeys.av;
+  document.getElementById('inp-cg').value=apiKeys.cg;
+  document.getElementById('dot-av').style.background=apiKeys.av?'#7DB87D':'#B85450';
+  document.getElementById('lbl-av').textContent=apiKeys.av?'Nyckel inlagd':'Ingen nyckel';
+  document.getElementById('dot-cg').style.background=apiKeys.cg?'#7DB87D':'#D4A853';
+  document.getElementById('lbl-cg').textContent=apiKeys.cg?'Nyckel inlagd':'Fungerar utan nyckel (begränsat)';
+}
+function saveKeys(){
+  apiKeys={av:document.getElementById('inp-av').value.trim(),cg:document.getElementById('inp-cg').value.trim()};
+  saveJ(KK,apiKeys); notify('Nycklar sparade ✓'); renderSettings();
+}
+function clearKeys(){
+  apiKeys={av:'',cg:''}; saveJ(KK,apiKeys);
+  document.getElementById('inp-av').value='';
+  document.getElementById('inp-cg').value='';
+  notify('Nycklar borttagna','warn'); renderSettings();
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+showView('portfolio');
+</script>
+</body>
+</html>
